@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#f3b86a</title>
+
+    <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body, html {
+    height: 100%;
+    overflow: hidden;
+    font-family: "Didot", "Bodoni MT", serif;
+    color: white;
+  }
+
+  .bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('sky-9.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1);
+    transition: transform 0.3s ease-out;
+  }
+
+  .title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: white;
+    pointer-events: none;
+  }
+
+  .text-box {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 30px 60px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .back {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+    z-index: 999; 
+  }
+
+  .back:hover {
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+
+<body>
+
+ <a class="back" id="backBtn" href="#">← Back</a>
+
+ <script>
+   const params = new URLSearchParams(location.search);
+   let topParam = params.get('top');
+
+   if (!topParam) {
+     const m = location.pathname.match(/page-(\d+)\.html$/);
+     topParam = m ? m[1] : '1';
+   }
+
+   document.getElementById('backBtn').href =
+     'cyanometer-home-page.html?top=' + encodeURIComponent(topParam);
+ </script>
+
+  <div class="bg" id="bg"></div>
+
+  <div class="title">#f3b86a</div>
+
+  
+  </div>
+
+  <script>
+    const bg = document.getElementById('bg');
+    window.addEventListener('mousemove', (e) => {
+      const mouseY = e.clientY;
+      const height = window.innerHeight;
+      const zoom = 1 + (0.5 - mouseY / height) * 0.6;
+      const scale = Math.max(1, Math.min(1.8, zoom));
+      bg.style.transform = `scale(${scale})`;
+    });
+  </script>
+</body>
+</html>
